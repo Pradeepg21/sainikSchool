@@ -15,8 +15,8 @@ android {
         applicationId = "com.satya.sainikschool"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.0"
+        versionCode = 3
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -50,6 +50,11 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.navigation.compose)
+    implementation(libs.play.review)
+    constraints {
+        // Play Review pulls in Fragment 1.1, which breaks the Activity Result API (lint error).
+        implementation(libs.androidx.fragment)
+    }
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)

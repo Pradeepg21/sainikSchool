@@ -1,5 +1,7 @@
 package com.satya.sainikschool.ui.screens
 
+import android.app.Activity
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -36,6 +38,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,6 +53,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.google.android.play.core.review.ReviewManagerFactory
 import com.satya.sainikschool.data.content.ContentRepository
 import com.satya.sainikschool.data.model.ExamClass
 import com.satya.sainikschool.data.model.PaperKind
@@ -71,10 +75,33 @@ import com.satya.sainikschool.ui.theme.Danger
 import com.satya.sainikschool.ui.theme.Saffron
 import com.satya.sainikschool.ui.theme.Success
 import com.satya.sainikschool.ui.theme.Warning
+import kotlinx.coroutines.delay
+
+/** Number of finished tests before Play's rating prompt is requested. */
+private const val RESULTS_BEFORE_REVIEW = 3
+
+/** Asks Google Play to show its rating prompt. Play decides whether it actually appears. */
+private fun requestPlayReview(activity: Activity) {
+    val manager = ReviewManagerFactory.create(activity)
+    manager.requestReviewFlow().addOnCompleteListener { task ->
+        if (task.isSuccessful && !activity.isFinishing && !activity.isDestroyed) {
+            AppGraph.prefs.reviewRequested = true
+            manager.launchReviewFlow(activity, task.result)
+        }
+    }
+}
 
 @Composable
 fun ResultScreen(resultId: String, nav: Nav) {
     val results by AppGraph.results.results.collectAsState()
+    val activity = LocalActivity.current
+    // Shown regardless of the score: Play policy does not allow asking only happy users.
+    LaunchedEffect(resultId) {
+        if (activity != null && results.size >= RESULTS_BEFORE_REVIEW && !AppGraph.prefs.reviewRequested) {
+            delay(2500) // let the student see the score first
+            requestPlayReview(activity)
+        }
+    }
     val r = results.firstOrNull { it.id == resultId }
     val crumbs = listOf(Crumbs.home, Crumb("My Results", R.HISTORY), Crumb("Result"))
     AppScaffold("Result", crumbs, nav) { pad ->

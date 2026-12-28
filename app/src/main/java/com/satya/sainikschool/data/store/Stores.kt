@@ -137,6 +137,11 @@ class Prefs(context: Context) {
     private val _name = MutableStateFlow(prefs.getString("name", "") ?: "")
     val name = _name.asStateFlow()
 
+    /** True once the Play rating prompt has been requested, so it is only requested once. */
+    var reviewRequested: Boolean
+        get() = prefs.getBoolean("review_requested", false)
+        set(v) { prefs.edit().putBoolean("review_requested", v).apply() }
+
     fun setClass(id: String) { prefs.edit().putString("cls", id).apply(); _classId.value = id }
     fun setName(n: String) { prefs.edit().putString("name", n).apply(); _name.value = n }
 }
