@@ -10,3 +10,8 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+
+# The ads SDK pulls in WorkManager 2.7.0 / Room 2.2.5, whose own rules keep these classes but not the
+# constructors they are created through by reflection. Without this, release builds crash on launch.
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+-keep class * extends androidx.work.InputMerger { <init>(); }

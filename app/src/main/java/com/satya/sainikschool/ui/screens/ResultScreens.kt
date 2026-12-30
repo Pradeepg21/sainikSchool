@@ -54,6 +54,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.google.android.play.core.review.ReviewManagerFactory
+import com.satya.sainikschool.ads.BannerAd
 import com.satya.sainikschool.data.content.ContentRepository
 import com.satya.sainikschool.data.model.ExamClass
 import com.satya.sainikschool.data.model.PaperKind
@@ -104,7 +105,7 @@ fun ResultScreen(resultId: String, nav: Nav) {
     }
     val r = results.firstOrNull { it.id == resultId }
     val crumbs = listOf(Crumbs.home, Crumb("My Results", R.HISTORY), Crumb("Result"))
-    AppScaffold("Result", crumbs, nav) { pad ->
+    AppScaffold("Result", crumbs, nav, bottomBar = { BannerAd() }) { pad ->
         ScreenColumn(pad) {
             if (r == null) {
                 Text("This result is no longer stored (only the last ${LocalResultRepository.MAX_RESULTS} attempts are kept).")
