@@ -10,6 +10,8 @@
 
 Name on the phone's home screen (launcher label): **Sainik Prep**, already set in `strings.xml`. Keep it short so it isn't cut off under the icon.
 
+> **Checked 2026-12-28:** the live title is only "Sainik School Exam Prep". Change it in Play Console to the name above: the app did not appear in Play search for "aissee" or "aissee 2027".
+
 ### Why this name ranks
 Parents and students search in this order: **"sainik school"** (by far the biggest term), then "sainik school exam", "sainik school entrance exam", "AISSEE", "sainik school class 6", "sainik school mock test" and "sainik school previous year paper". Hindi users search "सैनिक स्कूल".
 
@@ -48,11 +50,12 @@ All screenshots come from the real app (the tablet ones were captured at 800 dp 
 | Section | Answer |
 |---|---|
 | Privacy policy | https://pradeepg21.github.io/sainikSchool/privacy-policy.html |
-| Ads | **No, my app does not contain ads** |
+| Ads | **Yes, my app contains ads** (from version 1.2) |
 | App access | **All functionality is available without special access** (no login) |
 | Content rating | Questionnaire → category *Reference, News, or Educational*; answer **No** to everything. Expected rating: Everyone / 3+ |
-| Target audience | Choose **9–12** and **13–15** (add 16–17 / 18+ for parents if you want). Because children are included, the **Families policy** applies. The app complies: no ads, no data collection, no third-party SDKs |
-| Data safety | "Does your app collect or share any of the required user data types?" → **No**. Data is stored only on the device. Encryption in transit: not applicable |
+| Target audience | Choose **9–12** and **13–15** (add 16–17 / 18+ for parents if you want). Because children are included, the **Families policy** applies. Ads come only from Google AdMob, with every user treated as a child (non-personalised, rated G) and the advertising ID permission removed. Do not add other ad networks unless they are Families self-certified |
+| Data safety | "Does your app collect or share any of the required user data types?" → **Yes**, because of the AdMob SDK. Mark as collected **and** shared: *Approximate location* (from IP address), *App interactions*, *Crash logs*, *Diagnostics*, *Device or other IDs*. Purposes: *Advertising or marketing*, *Analytics*, *Fraud prevention, security, and compliance*. Encrypted in transit: **Yes**. Results, notes and planner stay on the device, so do not declare them. Source: https://developers.google.com/admob/android/privacy/play-data-disclosure |
+| Advertising ID | **No**, the app does not use an advertising ID (the permission is removed in the manifest) |
 | Government apps | **No**. The app is not developed by or for a government. The disclaimer is in the description and the privacy policy |
 | Financial features | None |
 | Health | None |
@@ -60,7 +63,7 @@ All screenshots come from the real app (the tablet ones were captured at 800 dp 
 | Exact alarm permission | `SCHEDULE_EXACT_ALARM` is user-granted. If Play shows the exact-alarm declaration, choose "Calendar / alarm-clock / reminders: the user schedules study reminders at an exact time" |
 
 ## Closed testing: step by step
-1. **Build a signed bundle**: Android Studio → *Build → Generate Signed App Bundle* → release, with your upload keystore. The old `app/release/app-release.aab` has the old Android icon and old dates, so do not upload it. `versionCode` is now **2**.
+1. **Build a signed bundle**: Android Studio → *Build → Generate Signed App Bundle* → release, with your upload keystore. The old `app/release/app-release.aab` has the old Android icon and old dates, so do not upload it. `versionCode` is now **4**.
 2. Play Console → **Test and release → Testing → Closed testing** → *Create track* (or use "Alpha").
 3. **Testers**: create an email list. New personal developer accounts need **at least 12 testers opted in for 14 continuous days** before you can apply for production access.
 4. **Create release** → upload the `.aab` → release name `1.0 (2)` → release notes:

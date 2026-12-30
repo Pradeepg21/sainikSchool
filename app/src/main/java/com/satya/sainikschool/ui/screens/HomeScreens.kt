@@ -45,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.satya.sainikschool.alarm.AlarmScheduler
+import com.satya.sainikschool.ads.BannerAd
 import com.satya.sainikschool.data.content.ContentRepository
 import com.satya.sainikschool.data.model.ExamClass
 import com.satya.sainikschool.data.store.AppGraph
@@ -73,7 +74,7 @@ fun HomeScreen(nav: Nav) {
     val results by AppGraph.results.results.collectAsState()
     val schedules by AppGraph.schedules.schedules.collectAsState()
 
-    AppScaffold("Sainik Prep", listOf(Crumb("Home")), nav, showBack = false) { pad ->
+    AppScaffold("Sainik Prep", listOf(Crumb("Home")), nav, showBack = false, bottomBar = { BannerAd() }) { pad ->
         ScreenColumn(pad) {
             // Hero
             Box(
